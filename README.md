@@ -27,3 +27,11 @@ In repository Settings → Pages, select GitHub Actions as the build/deployment 
 6. Add data freshness, tests and validation.
 
 Never commit API keys, broker credentials or personal tokens to this public repository.
+
+
+## Version 2 progress (26 December 2026)
+- Added a browser-side CSV import path for broker-exported historical OHLCV data (`technical.js`).
+- Calculates RSI(14), MACD(12,26,9), EMA(20/50), SMA(20/50/200), Bollinger Bands(20,2), ATR(14), 20-bar support/resistance and basic candle formations.
+- Daily, weekly and monthly views are supported by aggregating uploaded daily candles. CSV data stays in the user's browser and is not sent to a server.
+- This is an initial technical module, not a live broker API connection. ADX, Fibonacci, advanced chart-pattern detection, financials, news, brokerage reports, AI scenarios and the full 0–10 scoring system remain pending.
+- CSV format: headers should include Date, Open, High, Low, Close; Volume is recommended. Use a sufficiently long daily history, especially for weekly/monthly and 200-period averages.
