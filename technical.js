@@ -34,7 +34,7 @@ function ema(values,p){let out=Array(values.length).fill(null),k=2/(p+1),seed=va
 function sma(values,p){return values.map((_,i)=>i<p-1?null:values.slice(i-p+1,i+1).reduce((a,b)=>a+b,0)/p);}
 function calc(r){
  const c=r.map(x=>x.close),tr=r.map((x,i)=>i?Math.max(x.high-x.low,Math.abs(x.high-r[i-1].close),Math.abs(x.low-r[i-1].close)):x.high-x.low);
- const e12=ema(c,12),e26=ema(c,26),mac=e12.map((v,i)=>v===null||e26[i]===null?null:v-e26[i]),sig=ema(mac.map(x=>x===null?0:x),9);
+ const e12=ema(c,12),e26=ema(c,26),mac=e12.map((v,i)=>v===null||e26[i]===null?null:v-e26[i]),firstMac=mac.findIndex(x=>x!==null),sig=Array(c.length).fill(null);if(firstMac>=0){const tail=ema(mac.slice(firstMac),9);tail.forEach((v,j)=>sig[firstMac+j]=v);}
  const gains=[],losses=[];for(let i=0;i<c.length;i++){let d=i?c[i]-c[i-1]:0;gains.push(Math.max(0,d));losses.push(Math.max(0,-d));}
  const avgG=ema(gains,14),avgL=ema(losses,14),rsi=c.map((_,i)=>avgG[i]===null||avgL[i]===null?null:avgL[i]===0?100:100-100/(1+avgG[i]/avgL[i]));
  const s20=sma(c,20),s50=sma(c,50),s200=sma(c,200),sd=c.map((_,i)=>i<19?null:Math.sqrt(c.slice(i-19,i+1).reduce((a,b)=>a+(b-s20[i])**2,0)/20));
