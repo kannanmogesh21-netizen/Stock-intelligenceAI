@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: stock-intelligence-angel-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGIN
+        value: https://kannanmogesh21-netizen.github.io
+      - key: ANGEL_API_KEY
+        sync: false
+      - key: ANGEL_CLIENT_CODE
+        sync: false
+      - key: CLIENT_LOCAL_IP
+        sync: false
+      - key: CLIENT_PUBLIC_IP
+        sync: false
+      - key: MAC_ADDRESS
+        sync: false
