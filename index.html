@@ -20,4 +20,5 @@
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.page').forEach(function(x){x.classList.add('hidden')});b.classList.add('active');document.getElementById(b.dataset.tab).classList.remove('hidden')})});
 function loadChart(){var s=document.getElementById('ticker').value.trim().toUpperCase().replace(/[^A-Z0-9&._-]/g,'');if(!s)return;var ex=document.getElementById('exchange').value;document.getElementById('charttitle').textContent=s+' · '+ex+' chart';document.getElementById('tv').src='https://s.tradingview.com/widgetembed/?symbol='+encodeURIComponent(ex+':'+s)+'&interval=D&theme=dark&style=1&timezone=Asia%2FKolkata&withdateranges=1&hideideas=1&symboledit=1'}
 document.getElementById('analyze').addEventListener('click',loadChart);document.getElementById('ticker').addEventListener('keydown',function(e){if(e.key==='Enter')loadChart()});
-</script></body></html>
+</script><script src="technical.js"></script>
+</body></html>
